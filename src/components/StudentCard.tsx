@@ -4,6 +4,7 @@ interface StudentCardProps {
     student: Student;
     onClick: () => void;
 }
+
 const StudentCard = ({
     student,
     onClick,
