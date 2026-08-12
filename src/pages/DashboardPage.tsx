@@ -120,9 +120,6 @@ const DashboardPage = () => {
         return (
             <div className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
                 <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow">
-                    <div className="mb-4 text-4xl">
-                        ⚠️
-                    </div>
                     <h1 className="mb-2 text-xl font-bold">
                         Something went wrong
                     </h1>
