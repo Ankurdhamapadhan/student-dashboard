@@ -1,75 +1,107 @@
-# React + TypeScript + Vite
+# 🎓 Student Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Student Dashboard application built with **React, TypeScript, Vite, and Tailwind CSS**.
 
-Currently, two official plugins are available:
+This project was created as part of a Frontend Assessment. The application consumes student data from the JSONPlaceholder API and provides users with an intuitive interface to search, filter, sort, and view student information.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 📋 Table of Contents
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Overview](#-overview)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Installation](#1-installation)
+- [Run Development Server](#2-run-development-server)
+- [Production Build](#3-production-build)
+- [Preview Production Build](#4-preview-production-build)
+- [API](#-api)
+- [Application Flow](#-application-flow)
+- [Architecture Decisions](#-architecture-decisions)
+- [Search and Filtering](#-search-and-filtering)
+- [Sorting](#-sorting)
+- [Loading State](#-loading-state)
+- [Error Handling](#-error-handling)
+- [Empty State](#-empty-state)
+- [Responsive Design](#-responsive-design)
+- [Assumptions](#-assumptions)
+- [Trade-offs](#-trade-offs)
+- [Testing Checklist](#-testing-checklist)
+- [Assessment Requirements](#-assessment-requirements)
+- [Bonus Features](#-bonus-features)
+- [Time Spent](#-time-spent)
+- [Screenshots](#-screenshots)
+- [Live Demo](#-live-demo)
+- [GitHub Repository](#-github-repository)
+- [Author](#-author)
+- [License](#-license)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 📖 Overview
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The Student Dashboard is a responsive frontend application that retrieves student information from an external API and displays it in a clean card-based dashboard.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The project includes a login screen followed by a dashboard where users can:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- View student information
+- Search students
+- Filter students by company
+- Sort students by name
+- Open complete student details
+- Handle loading and API error states
+- Handle empty search/filter results
+- Use the application on mobile, tablet, and desktop
 
-```
+The assessment requires a responsive Student Dashboard that consumes data from an API and provides an intuitive user experience. 
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# ✨ Features
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🔐 Login Screen
 
-```
+The application provides a simple login screen with:
+
+- Email field
+- Password field
+- Required-field validation
+- Email format validation
+- Client-side validation
+- Navigation to the Dashboard after successful validation
+
+No backend authentication is required for the assessment.
+
+---
+
+## 👨‍🎓 Student Dashboard
+
+Student data is fetched from the JSONPlaceholder API.
+
+Each student is displayed as a card containing:
+
+- Name
+- Email
+- Phone
+- Website
+- Company
+
+---
+
+## 🔎 Search
+
+The dashboard provides instant search functionality.
+
+Users can search by:
+
+- Student name
+- Student email
+
+Search is case-insensitive.
+
+Example:
+
+```text
+Search: john
